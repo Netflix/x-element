@@ -64,6 +64,40 @@ Then import it using a bare module specifier...
 import XElement from '@netflix/x-element';
 ```
 
+## Hello World
+
+Save this as `index.html` next to the three JavaScript files from the local
+installation above and serve the directory over HTTP.
+
+```html
+<!doctype html>
+<title>Hello World</title>
+<script type="module">
+  import XElement from './x-element.js';
+
+  class HelloElement extends XElement {
+    static get properties() {
+      return {
+        subject: { type: String, initial: 'World' },
+      };
+    }
+
+    static template(html) {
+      return ({ subject }) => html`<p>Hello ${subject}!</p>`;
+    }
+  }
+
+  customElements.define('hello-element', HelloElement);
+</script>
+
+<hello-element></hello-element>
+<hello-element subject="Dolly"></hello-element>
+```
+
+The first element renders “Hello World!” using the initial value. The second
+renders “Hello Dolly!” using the `subject` attribute. Try changing the second
+element's `subject` attribute in your browser's developer tools to see it update.
+
 ## Project Philosophy:
 
 1. No compilation step is necessary for adoption, just import `x-element.js`
