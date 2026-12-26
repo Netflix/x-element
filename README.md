@@ -21,6 +21,8 @@ See [SPEC.md](./doc/SPEC.md) for all the deets.
 
 ## Installation:
 
+For larger projects, consider using [eslint-plugin-x-element](https://github.com/Netflix/eslint-plugin-x-element) to catch invalid template markup during development rather than at runtime.
+
 Save a local copy to your project:
 ```bash
 curl -O https://raw.githubusercontent.com/Netflix/x-element/main/x-element.js \
